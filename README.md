@@ -1,60 +1,68 @@
-# Railway-Track-Monitoring-Robot
-A railway track monitoring and live streaming robot developed for my Bachelor thesis. The system uses Arduino, ultrasonic sensors, and an IP camera for crack detection, real-time video surveillance, and basic track cleaning, aimed at improving railway safety
-# Prototype of Railway Track Monitoring and Live Streaming Robot
+# Railway Track Monitoring and Live Streaming Robot
 
-This repository contains the work from my **Bachelor Thesis Project**:  
-**"Prototype of Railway Track Monitoring and Live Streaming Robot"**  
-developed at *Guru Nanak Institutions Technical Campus (affiliated to JNTU Hyderabad).*
+Bachelor thesis prototype at Guru Nanak Institutions Technical Campus (affiliated to JNTU Hyderabad).
+A remote-controlled robot drives along a rail track, streams live video to a control station and
+brushes dust and small debris off the track. A technician judges the track condition on the live image.
 
----
+## Why
 
-##  Overview
-The Indian Railways faces challenges in track safety due to **cracks, poor maintenance, and delays in inspections**.  
-This project proposes an **autonomous robot** capable of:
+Inspecting railway track by hand is slow, and cracks and poor maintenance are a safety concern for
+Indian Railways. The thesis explores a small, low-cost robot that brings a camera to the track
+and sends the picture back to the control station.
 
-- Detecting cracks on railway tracks using **ultrasonic sensors**  
-- Providing **real-time live video streaming** via an IP camera  
-- Cleaning track dust/debris with a **rotating brush mechanism**  
-- Controlled remotely using **Bluetooth and Arduino Uno**  
-- Designed to be **scalable with GPS/GSM integration** for future upgrades  
+## What it does
 
----
+- Drives forward, backward, left and right, controlled from a smartphone over Bluetooth
+- Pans the camera with a servo and sets a second servo to three angles: 20, 100 and 160 degrees
+- Streams live video from a wireless IP camera to the control station
+- Brushes dust and small debris off the track with a rotating brush
+- Leaves the crack judgement to a technician, who reads it from the live image
 
-##  Components Used
-- Arduino Uno (ATmega328p)  
-- Ultrasonic Sensors (for crack detection)  
-- Servo Motors and DC Motors  
-- HC-05 Bluetooth Module  
-- Wireless IP Camera (for live streaming)  
-- Lithium Polymer Battery  
-- Mechanical Chassis with Wheels and Cleaning Brush  
+## Hardware
 
----
+- Arduino Uno (ATmega328P)
+- Three DC motors: drive and cleaning brush
+- Two servo motors for the camera
+- HC-05 Bluetooth module with a smartphone as the controller
+- Wireless IP camera with live view
+- Lithium polymer battery
+- Mechanical chassis with wheels and cleaning brush
 
-##  Methodology
-1. Robot runs autonomously on tracks.  
-2. Ultrasonic sensor detects cracks or obstacles.  
-3. IP camera streams live video to monitoring station.  
-4. Bluetooth module enables remote control for navigation.  
-5. Cleaning brush removes dust and small debris.  
+Photos and the schematic are in `Hardware/`, the build in `working/` and the wiring diagrams in
+`prototype_architecture/`.
 
----
+## Software
 
-##  Results
-- Successfully monitored track sections with real-time video feed.  
-- Basic cracks were detected using ultrasonic sensors.  
-- Demonstrated potential to reduce derailment risks by **early crack detection**.  
+The firmware is written in C++ for the Arduino (`code/robot_control.ino`). It does three things:
 
----
+- Reads single-character commands from the HC-05 at 9600 baud
+- Switches the motor driver pins for the four driving directions
+- Moves the camera servos
 
-##  Future Scope
-- GPS + GSM module for **automatic location alerts**.  
-- Solar power integration for **sustainable operation**.  
-- Enhanced sensors (IR, LiDAR) for higher accuracy.  
-- Full automation without manual intervention.  
+The smartphone interface is shown in `interfaces of Android APK & Pro/`.
 
----
+## Results
 
+- Live video from the robot reached the control station
+- Driving and camera positioning worked remotely over Bluetooth
+- Strong vibration during driving was traced to the mechanical design
+
+## Limits
+
+- The robot is remote controlled and does not drive autonomously
+- It has no automatic crack detection and no obstacle sensing in the firmware
+- It is one prototype, with no measured detection rate or field trial figures
+
+## Future scope
+
+- GPS and GSM modules for location alerts
+- Solar power
+- Additional sensors for track inspection
+- Less manual control
+
+## Report
+
+The full thesis is in `docs/Major Bachelor Thesis Report.pdf`.
 
 ## License
 
