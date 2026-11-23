@@ -1,0 +1,11 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arduino build output
+build/
+*.hex
+*.elf
+*.eep
+*.bin
