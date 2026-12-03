@@ -13,8 +13,7 @@ const int M2_IN1 = 6;
 const int M2_IN2 = 7;
 
 // -------------------- State --------------------
-int a = 90; // pan angle (servosweep) - starts centered
-int b = 90; // mirror variable used by 'b' command in the report
+int pan = 90; // pan angle (servosweep) - starts centered, shared by the 'a' and 'b' commands
 
 Servo servosweep;  // pan mechanism
 Servo servo2;      // angle presets
@@ -97,15 +96,14 @@ void loop() {
       stops();
     } else if (ch == 'a') {
       // Pan +5 degrees
-      a += 5;
-      if (a > 180) a = 180;
-      servosweep.write(a);
-      b = a; // mirrors the report’s behavior
+      pan += 5;
+      if (pan > 180) pan = 180;
+      servosweep.write(pan);
     } else if (ch == 'b') {
       // Pan -5 degrees using 'b'
-      b -= 5;
-      if (b < 0) b = 0;
-      servosweep.write(b);
+      pan -= 5;
+      if (pan < 0) pan = 0;
+      servosweep.write(pan);
     } else if (ch == 'c') {
       // Tilt preset ~20°
       servo2.write(20);
