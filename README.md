@@ -39,6 +39,18 @@ The firmware is written in C++ for the Arduino (`code/robot_control.ino`). It do
 - Switches the motor driver pins for the four driving directions
 - Moves the camera servos
 
+Commands sent from the phone over Bluetooth:
+
+| Key | Action |
+|---|---|
+| `F` / `B` | Drive forward / backward |
+| `L` / `R` | Spin left / right |
+| `S` | Stop the motors |
+| `a` / `b` | Pan the camera 5 degrees one way / the other (0 to 180) |
+| `c` / `d` / `e` | Set the second servo to 20 / 100 / 160 degrees |
+
+The motors keep running until `S` is sent.
+
 The smartphone interface is shown in `interfaces of Android APK & Pro/`.
 
 ## Results
